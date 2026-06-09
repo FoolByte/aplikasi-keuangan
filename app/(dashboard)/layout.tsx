@@ -12,6 +12,7 @@ const titleMap: Record<string, string> = {
   "/budgets": "Anggaran / Budgets",
   "/accounts": "Akun & Dompet",
   "/reports": "Laporan Keuangan",
+  "/profile": "Profil",
 }
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {

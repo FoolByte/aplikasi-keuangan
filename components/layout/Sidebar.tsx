@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { CreditCard, Home, Landmark, LogOut, Menu, Wallet } from "lucide-react"
+import { CreditCard, Home, Landmark, LogOut, Menu, User, Wallet } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { cn } from "@/lib/utils"
@@ -47,10 +47,21 @@ export function Sidebar({ collapsed, onToggle }: { collapsed: boolean; onToggle:
       </nav>
 
       <div className="border-t px-3 py-3">
-        <div className="mb-3 flex items-center gap-2">
+        <Link
+          href="/profile"
+          className={cn(
+            "mb-3 flex items-center gap-2 rounded-lg px-1 py-1.5 transition-colors hover:bg-muted",
+            pathname === "/profile" && "bg-muted"
+          )}
+        >
           <Avatar className="h-8 w-8"><AvatarFallback>K</AvatarFallback></Avatar>
-          {!collapsed && <span className="text-sm">Khairul</span>}
-        </div>
+          {!collapsed && (
+            <div className="flex flex-1 items-center gap-2">
+              <span className="text-sm">Khairul</span>
+              <User className="ml-auto h-3.5 w-3.5 text-muted-foreground" />
+            </div>
+          )}
+        </Link>
         <form action="/api/auth/logout" method="post">
           <Button type="submit" variant="outline" className={cn("w-full", collapsed && "px-2")}>
             <LogOut className="h-4 w-4" /> {!collapsed && "Keluar"}
